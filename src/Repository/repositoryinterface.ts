@@ -5,8 +5,8 @@ import { MaeProdutos } from "../model/MaeProdutos";
 
         //CRUD da Conta
 
-        procurarPorNumero(numero:number):void;
-        listarTodos():void;
+        procurarPorNome(nome:string):void;
+        listarTodos(produto:MaeProdutos):void;
         cadastrar(produto:MaeProdutos):void;
         atualizar(produto:MaeProdutos):void; 
         apagar(produto:MaeProdutos):void; 

@@ -5,10 +5,10 @@ export class FilhaProdutos extends MaeProdutos{
 private _quantidade:number;
 
 
-constructor (nome:string,preco:number,tipo:number,marca:string,quantidade:number){
+constructor (nome:string,preco:number,tipo:number,marca:string,quantidade:number,id:number){
 
 
- super(nome,preco,marca,tipo)
+ super(nome,preco,marca,tipo,id)
  this._quantidade=quantidade
 }
 public get quantidade(){

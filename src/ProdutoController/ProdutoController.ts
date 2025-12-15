@@ -1,6 +1,6 @@
 import { MaeProdutos } from '../model/MaeProdutos';
 import { repositoryinterface } from '../Repository/repositoryinterface';
-import { colors } from '../util/colors';
+import {colors} from '../util/colors';
 
 export class ProdutoController implements repositoryinterface {
   private lista: Array<MaeProdutos> = new Array<MaeProdutos>();
@@ -37,19 +37,20 @@ export class ProdutoController implements repositoryinterface {
       console.log(colors.fg.green, '\nSeu estoque foi atualizado com sucesso');
     } else console.log(colors.fg.red, '\nEstoque não pode ser atualizado');
   }
-  apagar(nome: string): void {
-    let buscaProduto = this.buscarNoArray(nome);
+  apagar(produto:MaeProdutos): void {
+    let buscaProduto = this.buscarNoArray(produto.nome);
 
     if (buscaProduto != null) {
       this.lista.splice(this.lista.indexOf(buscaProduto), 1);
       console.log(
         colors.fg.green,
-        '\nO produto: ' + nome + ' foi exluido com sucesso!',
+        '\nO produto: ' + produto.nome + ' foi exluído com sucesso!',
         colors.reset
       );
     } else
       console.log(colors.fg.red, '\nProduto não encontrado!', colors.reset);
   }
+
 
   public buscarNoArray(nome: string): MaeProdutos | null {
     for (let produto of this.lista) {

@@ -6,13 +6,16 @@ private _nome:string;
 private _preco:number;
 private _marca:string;
 private _tipo:number;
+private _id:number; 
 
-constructor(nome:string,preco:number,marca:string,tipo:number){
+constructor(nome:string,preco:number,marca:string,tipo:number,id:number){
 
 this._nome=nome;
 this._preco=preco;
 this._marca= marca;
 this._tipo=tipo;
+this._id=id;
+
 }
 
 public get nome():string{
@@ -46,6 +49,15 @@ public get tipo():number{
 public set tipo(tipo: number ){
     this._tipo= tipo
 }
+
+public get id():number{
+    return this._id
+}
+
+public set id(id: number ){
+    this._id= id
+}
+
 
 
 public visualizar(): void {

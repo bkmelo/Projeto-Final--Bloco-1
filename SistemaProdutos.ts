@@ -7,31 +7,35 @@ import{ProdutoController} from './src/ProdutoController/ProdutoController';
 
 export function main() {
 
-// Intância da Classe ContaController
 
-    let contas: ProdutoController = new ProdutoController();
+    let controller: ProdutoController = new ProdutoController();
 
+    let opcao, preco, quantidade, tipo , id :number;
+    let nome, marca: string;
 
-//  Variáveis Auxiliares  
-    let opcao, numero, tipo:number;
-    let titular: string;
-    const tiposContas = ['', ''];
+    console.log(colors.fg.greenstrong);
+    console.log("================================================");
+    console.log("   SEJA BEM-VINDA(O) AO LOJÃO DA BRUH  ");
+    console.log(" Shampoo e Condicionador para todos os cabelos ");
+    console.log("================================================");
+    console.log(colors.reset);
+ 
 
     while(true){
 
         console.log(colors.bg.black, colors.fg.yellow,
                     "***************************************************");
         console.log("                                                   ");
-        console.log("                  LOJAO DA BRUH                    ");
+        console.log("                  Menu Principal                   ");
         console.log("                                                   ");
         console.log("***************************************************");
         console.log("                                                   ");
         console.log("         1- Cadastrar Produtos                     ");
         console.log("         2- Listar todas os produtos               ");
-        console.log("         3- Buscar produto por número              ");
+        console.log("         3- Buscar produto por nome                ");
         console.log("         4- Atualizar produto                      ");
         console.log("         5- Apagar produto                         ");     
-        console.log("         9- Sair                                   "); 
+        console.log("         0- Sair                                   "); 
         console.log("                                                   ");
         console.log("***************************************************");
         console.log("                                                    ",
@@ -40,9 +44,9 @@ export function main() {
         console.log(" Entre com a opção desejada: ");
         opcao = readlinesync.questionInt("");
 
-            if (opcao == 9) {
+            if (opcao == 0) {
                 console.log(colors.fg.greenstrong,
-                    "\nBanco do Brasil com Z - o seu futuro começa aqui!");
+                    "\nObrigada por usar o lojão da Bruh");
                 sobre(); 
                 console.log(colors.reset,"");
                 process.exit(0);
@@ -52,144 +56,73 @@ export function main() {
 
                 case 1: 
                      console.log(colors.fg.whitestrong,
-                     "\n\nCriar conta\n\n", colors.reset);
+                     "\n\nCadastrar Produtos\n\n", colors.reset);
 
-                     console.log('Digite o Número da agência: ');
-                     agencia= readlinesync.questionInt("");
+                     id = readlinesync.questionInt('Digite o id do produto ');
+                     nome = readlinesync.question('Digite o Nome do produto: ');
+                     preco = readlinesync.questionFloat('\nDigite o preco do produto:(use ponto no lugar da virgula) ');
+                     marca = readlinesync.question('\nDigite a marca do produto ');
+                     quantidade = readlinesync.questionInt('Digite a quantidade do produto ');
 
-                     console.log('Digite o Nome do Titular da conta: ');
-                     titular= readlinesync.question("");
+                        tipo = 1;
+                
+                     controller.cadastrar (
+                        new FilhaProdutos(nome,preco,tipo,marca,quantidade,id)
+                     );
 
-                     console.log('Digite o tipo da Conta: ');
-                     tipo= readlinesync.keyInSelect(tiposContas,"", {cancel:false})+1;
+                     console.log(colors.fg.whitestrong,
+                     "\n\nProduto Cadastrado com sucesso\n\n", colors.reset);
 
-                     console.log('\nDigite o Saldo da conta(R$): ');
-                     saldo= readlinesync.questionFloat("");
-
-
-                    switch(tipo){
-
-                        case 1:
-                            console.log ("Digite o Limite da Conta(R$):");
-                            limite = readlinesync.questionFloat("");
-                            contas.cadastrar( 
-                                new ContaCorrente(contas.gerarNumero(), agencia,tipo,titular,
-                            saldo,limite));
-                            break;
-
-                        case 2:
-                        console.log("Digite o Dia do aniversário da Conta Poupança:");
-                        aniversario = readlinesync.questionInt("");
-                        contas.cadastrar(new ContaPoupanca(contas.gerarNumero(),agencia,tipo,titular,saldo,aniversario));
-                        break;  
-                    }     
-                   
                      keyPress()
                      break;
 
                 case 2: 
                      console.log(colors.fg.whitestrong,
-                        "\n\nListar todas as contas\n\n", colors.reset);
-                        contas.listarTodas();
+                        "\n\nListar todos os produtos\n\n", colors.reset);
+                        controller.listarTodos();
                     
                      keyPress()   
                      break;
 
                 case 3: 
                      console.log (colors.fg.whitestrong,
-                        "\n\nConsultar dados da conta - por número\n\n", colors.reset);
+                        "\n\nBuscar produto por Nome\n\n", colors.reset);
 
-                        console.log("Digite o número da Conta:");
-                        numero=readlinesync.questionInt("");
-                        contas.procurarPorNumero(numero);
+                        nome = readlinesync.question("Digite o nome do produto:");
+                        controller.procurarPorNome(nome);
                         
                      keyPress()  
                      break;     
 
                 case 4: 
                      console.log (colors.fg.whitestrong,
-                        "\n\nAtualizar dados da conta\n\n", colors.reset);
+                        "\n\nAtualizar cadastro do produto\n\n", colors.reset);
 
-                 console.log("Digite o número da Conta: ");
-                 numero = readlinesync.questionInt("");
+                 id = readlinesync.questionInt('Digite o id do produto ');
+                 nome = readlinesync.question("Digite o nome do produto: ");
+                 preco = readlinesync.questionFloat('\nDigite o preco do produto: ');
+                 marca = readlinesync.question('\nDigite a marca do produto ');
+                 quantidade = readlinesync.questionInt('Digite a quantidade do produto ');
+
+                 tipo=1;
                  
-                 let conta= contas.buscarNoArray(numero);
-
-                 if (conta!=null) {
-
-                    console.log("Digite o Número da agência: ");
-                    agencia = readlinesync.questionInt("");
-
-                    console.log("Digite o Nome do Titular da conta: ");
-                    titular = readlinesync.question("");
-
-                    tipo = conta.tipo;
-
-                    console.log("\nDigite o Saldo da conta (R$): ");
-                    saldo = readlinesync.questionFloat("");
-
-                    switch (tipo) {
-                        case 1:
-                            console.log("Digite o Limite da conta (R$): ");
-                            limite = readlinesync.questionFloat("");
-                            contas.atualizar(
-                                new ContaCorrente(numero, agencia, tipo, titular, saldo, limite));
-                            break;
-                        case 2:
-                            console.log("Digite o Dia do Aniversário da Conta Poupança:");
-                            aniversario = readlinesync.questionInt("");
-                            contas.atualizar(new ContaPoupanca(numero, agencia, tipo, titular, saldo, 
-                                            aniversario));
-                            break;
-    
-                    }
-                } else {
-                    console.log(colors.fg.red, "\nA Conta numero:" + numero +
-                        " não foi encontrada", colors.reset);
-                    
-                }
+                 controller.atualizar(
+                    new FilhaProdutos( nome, preco, tipo, marca, quantidade, id)
+                 );
+                 
 
                 keyPress()
                 break;
                     
                 case 5: 
                      console.log (colors.fg.whitestrong,
-                        "\n\nApagar uma conta\n\n", colors.reset);
+                        "\n\nApagar um produto\n\n", colors.reset);
                      
-                        console.log("Digite o número da Conta:");
-                        numero = readlinesync.questionInt("");
-                        contas.deletar(numero);
-
-                     keyPress()   
-                     break;
-
-                case 6: 
-                     console.log (colors.fg.whitestrong,
-                        "\n\nSaque\n\n", colors.reset);
-
-                     console.log("Digite o número da Conta: ");
-                     numero = readlinesync.questionInt("");
-                     
-                     console.log("\nDigite o valor do Saque (R$): ");
-                     valor = readlinesync.questionFloat("");
-
-                     contas.sacar(numero, valor);
-
-                     keyPress()   
-                     break;
-
-                 case 7: 
-                     console.log (colors.fg.whitestrong,
-                        "\n\nDeposito\n\n", colors.reset);
-
-                        console.log("Digite o número da Conta:");
-                        numero = readlinesync.questionInt("");
-
-                        console.log("\nDigite o valor do Depósito (R$):");
-                        valor = readlinesync.questionFloat("");
-
-                        contas.depositar(numero, valor);
-
+                    nome = readlinesync.question("Digite o nome do produto");
+            
+                    controller.apagar(
+                        new FilhaProdutos( nome, 0 , 0, "", 0,0 )
+                    );
 
                      keyPress()   
                      break;
